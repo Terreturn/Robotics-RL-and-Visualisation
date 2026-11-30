@@ -1,13 +1,10 @@
 """Record comparable rollouts for the STAT 546 MetaWorld door-opening task."""
 
 from dataclasses import dataclass
-from pathlib import Path
 
 import gymnasium as gym
-import joblib
 import metaworld  # Registers Meta-World/MT1 with Gymnasium.
 import numpy as np
-from metaworld.policies.sawyer_door_open_v3_policy import SawyerDoorOpenV3Policy
 from PIL import Image, ImageDraw, ImageFont
 
 
@@ -150,28 +147,3 @@ def available_door_actions(obs):
     if distance > GRASP_REACH:
         return ("approach", "align")
     return HIGH_LEVEL_ACTIONS
-
-
-def render_example():
-    project = Path(__file__).resolve().parent
-    model = joblib.load(project / "hw3_door_fqi.joblib")
-
-    def learned_policy(obs):
-        available = available_door_actions(obs)
-        candidates = np.stack([door_q_input(obs, action) for action in available])
-        action = available[np.argmax(model.predict(candidates))]
-        return high_level_action_to_command(obs, action)
-
-    seed = 2000
-    learned = record_door_rollout(learned_policy, seed)
-    reference = record_door_rollout(SawyerDoorOpenV3Policy().get_action, seed)
-    labels = ("HW3 learned policy (FQI)", "MetaWorld scripted reference")
-    save_comparison(learned, reference, labels=labels,
-                    path=project / f"door_open_comparison_seed{seed}.gif")
-    for label, run in zip(labels, (learned, reference)):
-        print(f"{label}: return = {run.total_reward:.2f}, steps = {run.steps}, "
-              f"first success = {run.first_success}")
-
-
-if __name__ == "__main__":
-    render_example()
