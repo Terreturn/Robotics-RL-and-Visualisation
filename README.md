@@ -12,5 +12,5 @@ MetaWorld’s scripted controller opens the door in this example. The handle fir
 
 Both notebooks run independently in the project folder.
 
-- [Four-dimensional continuous actions](RL%20for%20Robotics/continuous_actions.ipynb) compares uniformly random motor commands with FQI selection from 32 candidates per step.
+- [Four-dimensional continuous actions](RL%20for%20Robotics/continuous_actions.ipynb) compares uniform random control, pooled batch FQI, and finite-horizon backward FQI. It includes validation curves for policy performance and Bellman residuals.
 - [Structured actions](RL%20for%20Robotics/structured_actions.ipynb) compares random and learned selection of four controllers, then evaluates how the reward changes opening time and success.
