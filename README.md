@@ -8,4 +8,9 @@ In MetaWorld’s `door-open-v3` simulation, a Sawyer robot arm has 200 steps to 
 
 MetaWorld’s scripted controller opens the door in this example. The handle first reaches the success threshold at step 81.
 
-The [project notebook](RL%20for%20Robotics/RL%20for%20Robotics.ipynb) introduces the task and loads its Python packages.
+## Notebooks
+
+Both notebooks run independently in the project folder.
+
+- [Four-dimensional continuous actions](RL%20for%20Robotics/continuous_actions.ipynb) compares uniformly random motor commands with FQI selection from 32 candidates per step.
+- [Structured actions](RL%20for%20Robotics/structured_actions.ipynb) compares random and learned selection of four controllers, then evaluates how the reward changes opening time and success.
